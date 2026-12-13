@@ -18,15 +18,9 @@
 
 // Maze dimensions CM
 #define MAZE_WIDTH 61.0f
-#define FRONT_WALL_STOP_DISTANCE 60.0f
-#define BLOCKED_DISTANCE 15.0f
-#define WALL_CLEARANCE 10.0f
-
-// Fan settings PER
-#define THRUST_FAN_STRAIGHT_DUTY 100
-#define THRUST_FAN_TURN_DUTY 65
-#define THRUST_FAN_SCAN_DUTY 0
-#define LIFT_FAN_DUTY 100
+#define FRONT_WALL_STOP_DISTANCE 75.0f // keep below the ir sensor's max distance of 80 cm
+#define BLOCKED_DISTANCE 20.0f
+#define WALL_CLEARANCE 15.0f
 
 // Servo positions DEG
 #define SERVO_FULL_LEFT_ANGLE 0
@@ -57,14 +51,20 @@
 // Up-bar (finish marker) detection with the ultrasonic sensor
 #define BAR_CLEARANCE 25.0f
 #define BAR_ACCEPTANCE_THRESHOLD 2
-#define BAR_PAUSE_TIME 5000UL      // time fully stopped under the bar
-#define BAR_LIFT_SPINUP_TIME 500UL // lift only, before thrust comes back
-#define BAR_REARM_CLEAR_COUNT 3    // clear readings in a row before looking for the next bar
+#define BAR_PAUSE_TIME 5000UL // time fully stopped under the bar
+#define BAR_LIFT_SPINUP_TIME 500UL
+#define BAR_REARM_CLEAR_COUNT 3
 
 // Front wall check (the IR turns with the servo, so only trust it near centre)
-#define FRONT_READING_MAX_SERVO_OFFSET 150 // us from centre (10 us = 1 deg, so ~15 deg)
-#define FRONT_READING_MAX_SKIP_TIME 400UL  // ms; if the servo stays off-centre this long, read anyway
-#define WALL_CONFIRM_COUNT 2               // readings in a row needed to accept a wall
+#define FRONT_READING_MAX_SERVO_OFFSET 150
+#define FRONT_READING_MAX_SKIP_TIME 400UL
+#define WALL_CONFIRM_COUNT 2
+
+// Fan settings PER
+#define THRUST_FAN_STRAIGHT_DUTY 100
+#define THRUST_FAN_TURN_DUTY 75
+#define THRUST_FAN_SCAN_DUTY 0
+#define LIFT_FAN_DUTY 100
 
 // Turning settings
 #define INTERSECTION_TURN_ANGLE 60.0f
